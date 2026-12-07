@@ -1,0 +1,125 @@
+# Temp artifacts
+*.json
+!package.json
+!package-lock.json
+!smithery-config-schema.json
+!server.json
+!gemini-extension.json
+!cursor-plugin/.cursor-plugin/plugin.json
+!cursor-plugin/mcp.json
+!.claude-plugin/plugin.json
+!.codex-plugin/plugin.json
+tmp_*
+*.txt
+list_flows.py
+
+# Private / workspace-specific files
+/SKILL.md
+/SKILL1.md
+.github/copilot-instructions.md
+skills/*/examples/
+
+# Secrets & virtual environments
+.env
+.env.*
+*.secret
+.venv/
+**/.*venv/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# AI agent worktrees
+.claude/
+
+# Internal docs (not for public repo)
+SUBMISSION-STATUS.md
+/docs/
+
+# Internal notes, plans, reviews and listing drafts: never public.
+# Put new internal material in /internal/ instead of the repo root.
+/internal/
+/BENCHMARK-*.md
+/BRAND-RENAME-PLAN.md
+/*-PLAN.md
+claude-directory/
+*handover*
+
+# Secrets: listed by name so they stay ignored if the *.json rule changes
+/.mcp.json
+.mcp.*.json
+chatgpt-app-submission.json
+mcp_flows.json
+local.settings.json
+*.pem
+*.pfx
+*.key
+id_rsa*
+
+# Dependencies and build output
+node_modules/
+*.vsix
+
+# Tracked JSON that the *.json rule would otherwise hide
+!awesome-copilot/plugins/flowstudio-power-automate/.github/plugin/plugin.json
+
+# Agent projects (environment-specific, may contain tokens)
+m365-declarative-agent/
+copilot-studio-agent/
+.token-cache.json
+
+# Local experimentation
+Learn-Experiment/
+
+# Editor
+.vscode/*
+!.vscode/settings.json
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code extension
+vscode-extension/*.vsix
+!vscode-extension/package.json
+!vscode-extension/LICENSE
+vscode-extension/skills/
+
+# VS Code extension (Claude variant)
+vscode-extension-claude/*.vsix
+!vscode-extension-claude/package.json
+!vscode-extension-claude/LICENSE
+vscode-extension-claude/skills/
+
+# Credentials and per-user state
+.mcpregistry_*_token
+*.code-workspace
+
+# GitHub Copilot CLI workspace config — may contain x-api-key headers per server.
+# Project-level Copilot CLI config can land at <repo>/.copilot/* if a user runs
+# the CLI from the repo root; user-level lives in ~/.copilot/ (not git-tracked).
+.copilot/
+
+# M365 Cowork plugin build output (Convert-ClaudePluginToMOS3.ps1 staging + zips)
+dist/
+
+# Cowork API plugin proxy (in-development; promote to tracked when stable)
+cowork-proxy/
+
+# ChatGPT app submission staging — skill copies generated for the OpenAI
+# directory submission. The canonical skills live in skills/; these are
+# derived. Ignore rather than track a second copy that will drift.
+chatgpt-skills/
+
+# Cowork plugin staging — derived skill copies for the M365 Cowork conversion.
+# Canonical skills live in skills/; sibling of the ignored cowork-proxy/.
+cowork-skills/
+
+# Submission build output
+flowstudio-chatgpt-skills.zip
+
+# Windows crash dumps from Git Bash
+*.stackdump

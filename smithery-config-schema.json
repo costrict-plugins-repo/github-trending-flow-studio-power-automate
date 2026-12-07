@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "apiKey": {
+      "type": "string",
+      "description": "FlowStudio MCP API key. Get yours at https://mcp.flowstudio.app/dashboard",
+      "x-from": "header:x-api-key"
+    }
+  },
+  "required": ["apiKey"]
+}

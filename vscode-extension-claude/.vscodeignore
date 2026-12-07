@@ -1,0 +1,7 @@
+.vscode/**
+.gitignore
+sync-skills.js
+tests/**
+PUBLISH.md
+SMOKE-TEST.md
+*.txt

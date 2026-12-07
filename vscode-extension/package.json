@@ -1,0 +1,119 @@
+{
+  "name": "flowstudio-mcp",
+  "displayName": "Power Automate MCP Server + Power Apps",
+  "description": "FlowStudio MCP lets your AI agent debug, build, manage and govern Power Automate cloud flows, and build, edit and publish Power Apps canvas apps (preview), without opening the portal. Ask Copilot why a flow failed, build new flows, audit your tenant, or check run history.",
+  "version": "0.6.5",
+  "publisher": "FlowStudio",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ninihen1/power-automate-mcp-skills"
+  },
+  "homepage": "https://mcp.flowstudio.app",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "keywords": [
+    "power-automate",
+    "power-apps",
+    "canvas-apps",
+    "power-platform",
+    "cloud-flows",
+    "mcp",
+    "mcp-server",
+    "flowstudio",
+    "copilot",
+    "model context protocol",
+    "microsoft",
+    "flow debugging",
+    "ai agent",
+    "governance",
+    "monitoring",
+    "audit",
+    "compliance"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "sync-skills": "node sync-skills.js",
+    "vscode:prepublish": "node sync-skills.js"
+  },
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "flowstudioMcp",
+        "label": "FlowStudio MCP"
+      }
+    ],
+    "chatSkills": [
+      { "path": "./skills/power-automate-mcp/SKILL.md" },
+      { "path": "./skills/power-automate-debug/SKILL.md" },
+      { "path": "./skills/power-automate-build/SKILL.md" },
+      { "path": "./skills/power-automate-monitoring/SKILL.md" },
+      { "path": "./skills/power-automate-governance/SKILL.md" },
+      { "path": "./skills/power-apps-canvas-mcp/SKILL.md" },
+      { "path": "./skills/power-apps-canvas-read/SKILL.md" },
+      { "path": "./skills/power-apps-canvas-edit/SKILL.md" },
+      { "path": "./skills/power-apps-canvas-ship/SKILL.md" }
+    ],
+    "commands": [
+      {
+        "command": "flowstudio.addConnection",
+        "title": "FlowStudio: Add Tenant Connection"
+      },
+      {
+        "command": "flowstudio.removeConnection",
+        "title": "FlowStudio: Remove Tenant Connection"
+      },
+      {
+        "command": "flowstudio.listConnections",
+        "title": "FlowStudio: List Connections"
+      },
+      {
+        "command": "flowstudio.showStatus",
+        "title": "FlowStudio: Show Setup Status"
+      },
+      {
+        "command": "flowstudio.syncToCopilotCli",
+        "title": "FlowStudio: Sync to Copilot CLI"
+      }
+    ],
+    "configuration": {
+      "title": "FlowStudio MCP",
+      "properties": {
+        "flowstudio.mcp.servers": {
+          "type": "array",
+          "default": [],
+          "description": "FlowStudio MCP server connections. Each entry creates a separate MCP server for a different tenant.",
+          "items": {
+            "type": "object",
+            "required": ["label"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Auto-generated unique identifier for this connection (do not edit)"
+              },
+              "label": {
+                "type": "string",
+                "description": "Display name for this connection (e.g. 'Contoso', 'Northwind')"
+              },
+              "serverUrl": {
+                "type": "string",
+                "default": "https://mcp.flowstudio.app/mcp",
+                "description": "MCP server URL (only change if using a custom server)"
+              }
+            }
+          },
+          "order": 1
+        }
+      }
+    }
+  }
+}

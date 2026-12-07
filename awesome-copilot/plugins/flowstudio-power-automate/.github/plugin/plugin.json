@@ -1,0 +1,34 @@
+{
+  "name": "flowstudio-power-automate",
+  "description": "Give your AI agent full visibility into Power Automate cloud flows via the FlowStudio MCP server. Connect, debug, build, monitor health, and govern flows at scale — action-level inputs and outputs, not just status codes. Also read, edit, and publish Power Apps canvas apps (preview).",
+  "version": "2.1.0",
+  "author": {
+    "name": "Awesome Copilot Community"
+  },
+  "repository": "https://github.com/github/awesome-copilot",
+  "license": "MIT",
+  "keywords": [
+    "power-automate",
+    "power-platform",
+    "flowstudio",
+    "mcp",
+    "model-context-protocol",
+    "cloud-flows",
+    "workflow-automation",
+    "monitoring",
+    "governance",
+    "power-apps",
+    "canvas-apps"
+  ],
+  "skills": [
+    "./skills/flowstudio-power-apps-canvas-edit/",
+    "./skills/flowstudio-power-apps-canvas-mcp/",
+    "./skills/flowstudio-power-apps-canvas-read/",
+    "./skills/flowstudio-power-apps-canvas-ship/",
+    "./skills/flowstudio-power-automate-build/",
+    "./skills/flowstudio-power-automate-debug/",
+    "./skills/flowstudio-power-automate-governance/",
+    "./skills/flowstudio-power-automate-mcp/",
+    "./skills/flowstudio-power-automate-monitoring/"
+  ]
+}
